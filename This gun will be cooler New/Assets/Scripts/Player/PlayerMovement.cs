@@ -14,13 +14,13 @@ public class PlayerMovement : MonoBehaviour
     Gun curGunStats;
 
     [Header("Movement")]
-    public Vector2 moveDir;
-    public float acceleration = 5f;
-    public float deceleration = 10f;
-    public float airAcceleration = 2f;
-    public float airDeceleration = 4f;
-    public float sprintAcceleration = 7f;
+    [SerializeField] float acceleration = 5f;
+    [SerializeField] float deceleration = 10f;
+    // [SerializeField] float airAcceleration = 2f;
+    // [SerializeField] float airDeceleration = 4f;
+    [SerializeField] float sprintAcceleration = 7f;
     public bool sprintInp;
+    public Vector2 moveDir;
 
     public int walkSpeedCap = 50;
     public int sprintSpeedCap = 80;
@@ -41,8 +41,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float gravScale = 3f;
     public Vector3 CurVelocity { get; private set; }
     public float CurSpeed { get; private set; }
-    public bool isGrounded => CC.isGrounded;
-    public float vertVel = 0f;
+    private bool isGrounded => CC.isGrounded;
+    private float vertVel = 0f;
 
 
     [Header("Camera Controls")]
@@ -50,10 +50,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] Vector2 lookSense = new Vector2(0.1f, 0.1f);
     public float walkFOV = 80f;
     public float sprintFOV = 100f;
-    public float curTarFov = 0f;
 
-    public float pitchMax = 87.5f;
-    public float currentPitch = 0f;
+    private float pitchMax = 87.5f;
+    private float currentPitch = 0f;
 
     public float CurrentPitch
     {
@@ -153,8 +152,6 @@ public class PlayerMovement : MonoBehaviour
 
             tarFOV = Mathf.Lerp(walkFOV, sprintFOV, speedRat);
         }
-
-        curTarFov = tarFOV;
 
         fpsCam.fieldOfView = Mathf.Lerp(fpsCam.fieldOfView, tarFOV, 5f * Time.deltaTime); // Changes current FOV towards tarFOV
     }

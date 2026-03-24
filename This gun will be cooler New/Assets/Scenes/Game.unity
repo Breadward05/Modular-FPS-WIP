@@ -200,6 +200,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 330585546}
     m_Modifications:
     - target: {fileID: 3598769724796539198, guid: 01e2cba86b4b87c4f9ae362436a9a856, type: 3}
+      propertyPath: gun
+      value: 
+      objectReference: {fileID: 11400000, guid: 5592bffe8f2aba849a57a7e96ff72024, type: 2}
+    - target: {fileID: 3598769724796539198, guid: 01e2cba86b4b87c4f9ae362436a9a856, type: 3}
       propertyPath: adsWeaponPosition
       value: 
       objectReference: {fileID: 1060073557}

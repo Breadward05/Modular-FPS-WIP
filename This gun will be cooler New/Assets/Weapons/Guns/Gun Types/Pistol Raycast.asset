@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e484abb444ccdbf4db5b9a6491e65f48, type: 3}
+  m_Name: Pistol Raycast
+  m_EditorClassIdentifier: Assembly-CSharp::Gun
+  gunName: Pistol Raycast
+  recoilVert: 0.5
+  recoilHoriz: 0.25
+  maxRecoilVert: 0.75
+  maxRecoilHoriz: 1
+  recoilRecoverySpeed: 0.01
+  projectileSpeed: 10
+  timeBTR: 0.2
+  timeBTG: 0
+  totalRdsMax: 15
+  RPS: 1
+  timeBTWB: 0.3
+  timeToReload: 2
+  upSpread: 1
+  dwnSpread: 1
+  lSpread: 1
+  rSpread: 1
+  maxRayNge: 500
+  baseZoomMulti: 1
+  adsZoomMulti: 1.5
+  adsSwapSpeed: 5
+  adsSpreadMulti: 0.1
+  adsSpeedMulti: 0.9
+  adsJumpMulti: 1
+  holdDownFire: 1
+  heldDown: 0
+  projectileBased: 0
+  usesAmmo: 1
+  fromGunView: 0
+  shotgun: 0
+  lsrExp: 0
+  shootToReload: 1
+  hasGrapple: 0
+  grappleShot: 0
+  grappleSwing: 0
+  jmpForceMod: 0.5
+  spdForceMod: 1

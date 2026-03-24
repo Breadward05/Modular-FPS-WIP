@@ -13,22 +13,22 @@ MonoBehaviour:
   m_Name: Shotgun
   m_EditorClassIdentifier: Assembly-CSharp::Gun
   gunName: Shotgun
-  recoilVert: 0
-  recoilHoriz: 0
+  recoilVert: 4
+  recoilHoriz: 4
   maxRecoilVert: 25
   maxRecoilHoriz: 25
   recoilRecoverySpeed: 5
   projectileSpeed: 10
-  timeBTR: 0
+  timeBTR: 0.2
   timeBTG: 0
   totalRdsMax: 20
-  RPS: 3
+  RPS: 5
   timeBTWB: 0
   timeToReload: 1.5
-  upSpread: 15
-  dwnSpread: 15
-  lSpread: 15
-  rSpread: 15
+  upSpread: 5
+  dwnSpread: 5
+  lSpread: 5
+  rSpread: 5
   maxRayNge: 500
   baseZoomMulti: 1
   adsZoomMulti: 1.5

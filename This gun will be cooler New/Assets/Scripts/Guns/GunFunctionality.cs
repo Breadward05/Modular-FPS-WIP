@@ -41,6 +41,8 @@ public class GunFunctionality : MonoBehaviour
     private bool reloading = false;
     private bool canShoot = true;
 
+    private bool heldDown = false; // Used when using gun.holdDownFire == false to see if the button is held
+
     public bool isADS = false;
 
     private bool canGrapple = false;
@@ -66,12 +68,12 @@ public class GunFunctionality : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (gun.holdDownFire && fire.action.ReadValue<float>() == 0)
+        if (gun.holdDownFire && fire.action.ReadValue<float>() == 0) // checks if the button is being held
         {
-            gun.heldDown = false;
+            heldDown = false;
         }
 
-        if (fire.action.ReadValue<float>() > 0 && ((!gun.heldDown && !gun.holdDownFire) || (gun.holdDownFire)))
+        if (fire.action.ReadValue<float>() > 0 && ((!heldDown && !gun.holdDownFire) || (gun.holdDownFire)))
         {
             if (!needsReload && canShoot && !reloading)
             {
@@ -116,7 +118,7 @@ public class GunFunctionality : MonoBehaviour
 
         if (gun.holdDownFire)
         {
-            gun.heldDown = true;
+            heldDown = true;
         }
         if (gun.projectileBased)
         {
@@ -136,7 +138,7 @@ public class GunFunctionality : MonoBehaviour
                     InstBullet(sprRadV, sprRadH, fpsCam.transform);
                 }
 
-                yield return new WaitForSeconds(gun.timeBTWB); // runs for loop again if burst weapon/shotgun
+                yield return new WaitForSeconds(gun.timeBetweenBullets); // runs for loop again if burst weapon/shotgun
             }
         }
         else // raycast shooting
@@ -171,20 +173,17 @@ public class GunFunctionality : MonoBehaviour
 
     private void InstBullet(float vAngle, float hAngle, Transform instPoint)
     {
-        Vector3 target = RayCheckCollision(instPoint);
+        Vector3 target = RayCheckCollision(instPoint); // the point the player (or player's gun) is looking at
 
         Vector3 shootDir = CalculateDir(target, hAngle, vAngle, instPoint); // calculates the final direction for the bullet
 
-        Debug.Log("Target = " + target);
-
-        Debug.Log("ShootDir = " + shootDir);
-
         GameObject b = Instantiate(bullet, firePoint.transform.position, Quaternion.identity); // creates the bullet at the chosen position
 
-        b.transform.forward = shootDir.normalized;
+        b.transform.forward = shootDir.normalized; // sets the front of the projectile to the direction it is supposed to be fired
 
-        b.GetComponent<Rigidbody>().AddForce(shootDir.normalized * proj.projSpeedMulti * gun.projectileSpeed, ForceMode.Impulse);
+        b.GetComponent<Rigidbody>().AddForce(shootDir.normalized * proj.projSpeedMulti * gun.projectileSpeed, ForceMode.Impulse); // pushes the projectile forward
 
+        // checks if the gun is a shotgun, if so, only add recoil when each shot (or burst of shots) are finished
         if (gun.shotgun == true && bulSpent == gun.RPS)
         {
             Recoil();
@@ -207,14 +206,15 @@ public class GunFunctionality : MonoBehaviour
         Vector3 shootDir = CalculateDir(target, hAngle, vAngle, instPoint);
         if (Physics.Raycast(instPoint.position, shootDir, out hit, gun.maxRayNge))
         {
-            TrailRenderer tr = Instantiate(projTrail, instPoint.position, Quaternion.identity);
+            TrailRenderer tr = Instantiate(projTrail, instPoint.position, Quaternion.identity); // creates the tracer for the projectile
 
             StartCoroutine(RaycastTracer(tr, hit));
 
-            GameObject FX = Instantiate(impactFX, hit.point, Quaternion.LookRotation(hit.normal));
+            GameObject FX = Instantiate(impactFX, hit.point, Quaternion.LookRotation(hit.normal)); // creates the bullet hit effect
             Destroy(FX, 2f);
         }
 
+        // checks if the gun is a shotgun, if so, only add recoil when each shot (or burst of shots) are finished
         if (gun.shotgun == true && bulSpent == gun.RPS)
         {
             Recoil();
@@ -246,6 +246,7 @@ public class GunFunctionality : MonoBehaviour
     // adds recoil and checks to see if it hit max
     private void Recoil()
     {
+        // add recoil
         curRecoilHoriz += Random.Range(-gun.recoilHoriz, gun.recoilHoriz);
         curRecoilVert += Random.Range(0f, gun.recoilVert);
 
@@ -295,9 +296,9 @@ public class GunFunctionality : MonoBehaviour
     // calculates the final directions of the ray/projectile
     private Vector3 CalculateDir(Vector3 target, float hAngle, float vAngle, Transform instPoint)
     {
-        Vector3 dirWithoutSpread = target - instPoint.position;
+        Vector3 dirWithoutSpread = target - instPoint.position; // gets a direction for the bullet to travel
 
-        Vector3 dirWithSpread = dirWithoutSpread + new Vector3(hAngle + curRecoilHoriz, vAngle + curRecoilVert, 0);
+        Vector3 dirWithSpread = dirWithoutSpread + new Vector3(hAngle + curRecoilHoriz, vAngle + curRecoilVert, 0); // changes the given direction to one taking recoil/spread into account
 
         return dirWithSpread;
     }
@@ -305,7 +306,8 @@ public class GunFunctionality : MonoBehaviour
     // brings the gun back to the original aim over time
     private void RecoverRecoil()
     {
-        curRecoilHoriz = Mathf.Lerp(curRecoilHoriz, 0f, gun.recoilRecoverySpeed); // smoothly returns the amount of built up recoil close to zero
+        // smoothly returns the amount of built up recoil close to zero
+        curRecoilHoriz = Mathf.Lerp(curRecoilHoriz, 0f, gun.recoilRecoverySpeed);
         curRecoilVert = Mathf.Lerp(curRecoilVert, 0f, gun.recoilRecoverySpeed);
     }
 
@@ -339,7 +341,7 @@ public class GunFunctionality : MonoBehaviour
     {
         canShoot = false;
         reloading = true;
-        yield return new WaitForSeconds(gun.timeToReload);
+        yield return new WaitForSeconds(gun.timeToReload); // pause as long as the reload takes
         totalRds = gun.totalRdsMax;
         reloading = false;
         needsReload = false;
